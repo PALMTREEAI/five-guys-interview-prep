@@ -1,88 +1,42 @@
 import { useState, useEffect } from 'react';
 import { loadSessions, clearSessions, getCategoryStats, getRecentTrend } from '../lib/storage';
 import type { StoredSession } from '../lib/storage';
+import { getDemoSessions } from '../data/demoSessions';
 import { CATEGORY_LABELS } from '../data/questions';
 import { scoreColor, scoreStars } from '../lib/scoring';
 import type { Category } from '../data/questions';
-
-const PASSWORD = 'dadrules';
 
 interface AdminPanelProps {
   onClose: () => void;
 }
 
 export default function AdminPanel({ onClose }: AdminPanelProps) {
-  const [authed, setAuthed] = useState(false);
-  const [input, setInput] = useState('');
-  const [error, setError] = useState(false);
   const [sessions, setSessions] = useState<StoredSession[]>([]);
+  const [isDemo, setIsDemo] = useState(false);
   const [expandedSession, setExpandedSession] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
 
   useEffect(() => {
-    if (authed) setSessions(loadSessions());
-  }, [authed]);
-
-  function handleLogin(e: React.FormEvent) {
-    e.preventDefault();
-    if (input === PASSWORD) {
-      setAuthed(true);
-      setError(false);
+    const real = loadSessions();
+    if (real.length > 0) {
+      setSessions(real);
+      setIsDemo(false);
     } else {
-      setError(true);
-      setInput('');
+      // No real practice history yet — show sample data so the dashboard isn't empty.
+      setSessions(getDemoSessions());
+      setIsDemo(true);
     }
-  }
+  }, []);
 
   function handleClear() {
     if (confirmClear) {
       clearSessions();
-      setSessions([]);
+      setSessions(getDemoSessions());
+      setIsDemo(true);
       setConfirmClear(false);
     } else {
       setConfirmClear(true);
     }
-  }
-
-  // ── Lock screen ─────────────────────────────────────────────────────────────
-  if (!authed) {
-    return (
-      <div className="fixed inset-0 bg-gray-900/80 z-50 flex items-center justify-center p-6">
-        <div className="bg-white rounded-2xl w-full max-w-sm p-6 fade-in">
-          <div className="text-center mb-6">
-            <div className="text-4xl mb-2">🔒</div>
-            <h2 className="text-xl font-bold text-gray-900">Dad's Dashboard</h2>
-            <p className="text-sm text-gray-500 mt-1">Enter password to continue</p>
-          </div>
-          <form onSubmit={handleLogin} className="space-y-4">
-            <input
-              type="password"
-              value={input}
-              onChange={e => { setInput(e.target.value); setError(false); }}
-              placeholder="Password"
-              autoFocus
-              className={`w-full border rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-fg-red ${
-                error ? 'border-red-400 bg-red-50' : 'border-gray-200'
-              }`}
-            />
-            {error && <p className="text-sm text-red-600 text-center">Wrong password. Try again.</p>}
-            <button
-              type="submit"
-              className="w-full bg-fg-red hover:bg-fg-darkred text-white font-bold py-3 rounded-xl transition-colors"
-            >
-              Unlock
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="w-full text-gray-400 text-sm py-2 hover:text-gray-600"
-            >
-              Cancel
-            </button>
-          </form>
-        </div>
-      </div>
-    );
   }
 
   // ── Dashboard ────────────────────────────────────────────────────────────────
@@ -122,6 +76,20 @@ export default function AdminPanel({ onClose }: AdminPanelProps) {
       </div>
 
       <div className="max-w-lg mx-auto px-4 py-5 space-y-4 pb-10 fade-in">
+
+        {/* Demo banner */}
+        {isDemo && (
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+            <div className="flex items-center gap-2 mb-1">
+              <span>👋</span>
+              <p className="text-sm font-bold text-amber-900">This is sample data</p>
+            </div>
+            <p className="text-sm text-amber-800">
+              You're looking at a demo of the parent dashboard — a couple of weeks of made-up practice
+              sessions. Run a real practice round and your own numbers will replace these.
+            </p>
+          </div>
+        )}
 
         {/* No data state */}
         {totalSessions === 0 && (
@@ -262,24 +230,26 @@ export default function AdminPanel({ onClose }: AdminPanelProps) {
               </div>
             </div>
 
-            {/* Clear data */}
-            <div className="text-center pt-2">
-              <button
-                onClick={handleClear}
-                className={`text-sm px-4 py-2 rounded-lg transition-colors ${
-                  confirmClear
-                    ? 'bg-red-600 text-white font-bold'
-                    : 'text-gray-400 hover:text-red-500'
-                }`}
-              >
-                {confirmClear ? 'Tap again to confirm — this deletes all data' : 'Clear all data'}
-              </button>
-              {confirmClear && (
-                <button onClick={() => setConfirmClear(false)} className="block mx-auto mt-1 text-xs text-gray-400">
-                  Cancel
+            {/* Clear data — only when viewing real practice history */}
+            {!isDemo && (
+              <div className="text-center pt-2">
+                <button
+                  onClick={handleClear}
+                  className={`text-sm px-4 py-2 rounded-lg transition-colors ${
+                    confirmClear
+                      ? 'bg-red-600 text-white font-bold'
+                      : 'text-gray-400 hover:text-red-500'
+                  }`}
+                >
+                  {confirmClear ? 'Tap again to confirm — this deletes all data' : 'Clear all data'}
                 </button>
-              )}
-            </div>
+                {confirmClear && (
+                  <button onClick={() => setConfirmClear(false)} className="block mx-auto mt-1 text-xs text-gray-400">
+                    Cancel
+                  </button>
+                )}
+              </div>
+            )}
           </>
         )}
       </div>

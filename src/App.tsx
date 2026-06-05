@@ -97,16 +97,17 @@ export default function App() {
                 Restart
               </button>
             )}
-            {/* Admin lock icon */}
+            {/* Parent dashboard */}
             <button
               onClick={() => setShowAdmin(true)}
-              className="text-red-300 hover:text-white transition-colors"
-              aria-label="Admin panel"
-              title="Admin"
+              className="flex items-center gap-1 text-red-200 hover:text-white transition-colors text-xs font-medium"
+              aria-label="Open the parent dashboard"
+              title="Dad's Dashboard"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5">
-                <path fillRule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clipRule="evenodd" />
+                <path d="M15.5 2A1.5 1.5 0 0 1 17 3.5v13a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 14.5 2h1ZM9.5 8A1.5 1.5 0 0 1 11 9.5v7A1.5 1.5 0 0 1 9.5 18h-1A1.5 1.5 0 0 1 7 16.5v-7A1.5 1.5 0 0 1 8.5 8h1ZM3.5 12A1.5 1.5 0 0 1 5 13.5v3A1.5 1.5 0 0 1 3.5 18h-1A1.5 1.5 0 0 1 1 16.5v-3A1.5 1.5 0 0 1 2.5 12h1Z" />
               </svg>
+              <span className="hidden sm:inline">Dashboard</span>
             </button>
           </div>
         </div>

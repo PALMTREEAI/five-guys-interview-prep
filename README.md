@@ -2,9 +2,13 @@
 
 My son Liam landed his first-ever job interview — crew member at Five Guys. I've spent my career in talent, so I know exactly what a strong candidate looks like across the table — and I wasn't about to let his first one be a cold open. So instead of just running flashcards at the kitchen table, I built him this.
 
-It's a practice app that asks him real interview questions out loud, listens to his answers, and coaches him the way I'd coach any candidate I wanted to see succeed. The goal isn't to calm nerves — it's reps until he walks in and crushes it.
+It's a practice app that asks him real interview questions out loud, listens to his answers, and coaches him the way I'd coach any candidate I wanted to see succeed. The goal isn't to calm nerves — it's reps until he walks in and crushes it. He's done interviewing now (he crushed it), so I've opened it up as a little demo anyone can poke at.
 
 > Built by a dad in talent, to give his kid an edge on his first interview. Runs right in the browser — no accounts, no sign-ups, nothing to leave the house.
+
+## 🔗 Live demo
+
+**[Try it here](https://five-guys-interview-prep.vercel.app)** — run through a round of questions (speak or type), browse the Study Up cards, and open **Dad's Dashboard** to see the coaching view. The dashboard comes preloaded with sample data so you can see what it looks like after a couple of weeks of practice.
 
 ## What it does
 
@@ -14,8 +18,8 @@ It's a practice app that asks him real interview questions out loud, listens to 
 - **📚 Study Up tab** — Flip cards with Five Guys history, what makes the place special, and talking points — so "Why do you want to work here?" doesn't catch him cold.
 - **🔀 Never the same twice** — Each round pulls ~10 questions across the categories, and asks them different ways, so he's ready for however the manager phrases it.
 - **📊 End-of-round recap** — A quick summary with his average score and how each answer went.
-- **🔒 A quiet dashboard for me** — A password-protected panel where I can see how his practice is trending and where he might need a nudge — without hovering over his shoulder.
-- **💾 Stays on the device** — Everything saves locally in the browser. Nothing gets uploaded anywhere. It's his to practice with, privately.
+- **👨‍💼 Dad's Dashboard** — A parent view showing how practice is trending, his strongest and weakest categories, and coaching tips — so I could spot where to help without hovering over his shoulder. (Open in the demo with sample data.)
+- **💾 Stays on the device** — Real practice saves locally in the browser. Nothing gets uploaded anywhere. It was his to practice with, privately.
 
 ## What he gets asked
 
@@ -38,9 +42,9 @@ A couple of honest notes:
 - The voice feature needs Chrome or Edge to work smoothly.
 - Practice history lives in that one browser on that one device — so pick a regular spot to practice and stick with it.
 
-## The grown-up dashboard
+## Dad's Dashboard
 
-There's an admin panel for the parent. The password is set in [`src/components/AdminPanel.tsx`](src/components/AdminPanel.tsx) — change it to whatever you like before you hand the device over.
+Tap **Dashboard** in the top corner to open the parent view — score trend, strongest and weakest categories, full session history, and coaching tips. Since this is a public demo it's open to everyone, and it shows sample data until you complete a real practice round of your own (then your numbers take over). The sample sessions live in [`src/data/demoSessions.ts`](src/data/demoSessions.ts).
 
 ## For the curious (or the other tinkering parents)
 
@@ -50,6 +54,7 @@ Under the hood it's **React + TypeScript**, bundled with **Vite**, styled with *
 src/
 ├── App.tsx                  # Ties the screens together
 ├── data/questions.ts        # The question bank + how a round is built
+├── data/demoSessions.ts     # Sample dashboard data for the public demo
 ├── lib/
 │   ├── scoring.ts           # How answers get scored and feedback written
 │   └── storage.ts           # Saving practice history in the browser
